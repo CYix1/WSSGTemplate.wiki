@@ -40,7 +40,7 @@ public async void DataToServer()
 
 **Send Data to Server (IEnumerator)**
 ```cs
-public async void DataToServer()
+public IEnumerator void DataToServer()
 {
   //change form, URL (e.g "rest/signin")
   var form = new WWWForm();
