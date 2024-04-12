@@ -7,3 +7,5 @@ For instructions on setup and installation, please refer to the [Installation Gu
 To understand the provided Unity code, navigate to the [Unity Content](<Unity Content>) section.
 
 For explanations of the Django/Python code provided, visit the [Django Content](<Django Content>) section.
+
+or if you want the most important code snippets [Quick Reference](<Quick Reference>)
