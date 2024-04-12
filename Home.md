@@ -1,5 +1,9 @@
 Welcome to the WSSGTemplate wiki!
 
-This is the guide for the WSSGTemplate provided for the course Social Gaming Praktikum at the TUM for Informatics Games Engineering.
+This wiki serves as a guide for the WSSGTemplate provided in the Social Gaming Praktikum course at TUM for Informatics Games Engineering students.
 
-For setup/installation refer to [Installation Guide](Installation)
+For instructions on setup and installation, please refer to the [Installation Guide](Installation).
+
+To understand the provided Unity code, navigate to the [Unity Content](Unity Content) section.
+
+For explanations of the Django/Python code provided, visit the [Django Content](Django Content) section.
