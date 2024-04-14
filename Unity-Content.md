@@ -82,7 +82,8 @@ switching scene or generating UI etc.
 
 If you want to have some kind of real time sync, there is no way around a while loop (WITH DELAY) or a timer. 
 For example a chat. One can use a timer which Invokes an event every second to get the current chat and then displays it. 
-It for sure has some kind of delay and won't be as "snappy" or smooth. 
+It for sure has some kind of delay and won't be as "snappy" or smooth. One could use strategies like [short/long polling](https://www.geeksforgeeks.org/what-is-long-polling-and-short-polling/).
+
 
 ## Template Settings
 Under `wssgtemplate/wssg_unity/Assets/Scripts/Templates strings.cs `
