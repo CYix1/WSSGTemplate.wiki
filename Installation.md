@@ -10,22 +10,23 @@ This template addionally uses the packages
 - [Newtonsoft Json](https://www.newtonsoft.com/json)
 which are already in the Plugins Folder (so it is installed alread
 
-** use repo**
+### **use repo**
 download repo and open the project in wssgtemplate/wssg_unity
 the resolution of the template is a portrait one e.g 9:16
 and check which url is used under TemplateSettings.cs
 either the static domains by serveo/ngrok or localhost
 
-** new project **
+
+### **new project**
 create a new project
 double click on the provided .unitypackage file
 It should install all files.
 
 
 # [Python](https://www.python.org/downloads/)
-Downlad a python version >3.10 
+Download a python version > 3.10 
 If you choose to use an older version a code change is needed and potential dependency problems can occur.
-The code change would be in ˋsearch_object_by_attributeˋ method. since match case is a python 3.10 feature. Just swap it if the if elif block from the comments.
+The code change would be in `search_object_by_attribute` method. since match case is a python 3.10 feature. Just swap it if the if elif block from the comments.
 
 the packages for these templates are the following (requirements.txt):
 ˋˋˋ
