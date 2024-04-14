@@ -8,7 +8,18 @@ This template addionally uses the packages
 - [websocket c#](https://github.com/sta/websocket-sharp)
 
 - [Newtonsoft Json](https://www.newtonsoft.com/json)
-which are already in the Plugins Folder (so it is installed already!)
+which are already in the Plugins Folder (so it is installed alread
+
+** use repo**
+download repo and open the project in wssgtemplate/wssg_unity
+the resolution of the template is a portrait one e.g 9:16
+and check which url is used under TemplateSettings.cs
+either the static domains by serveo/ngrok or localhost
+
+** new project **
+create a new project
+double click on the provided .unitypackage file
+It should install all files.
 
 
 # [Python](https://www.python.org/downloads/)
