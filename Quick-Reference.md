@@ -122,6 +122,56 @@ def method(request):
 ***
 
 **Other useful utility functions**
+In `django_part/WSSGTemplate/views.py`
+Are generic get, set, get all functions!
+
+```py
+Def jsondict_to_obj(model_instance,json_dic):
+ ...
+```
+Pass a model instance e.g Player, Lobby... and a dictionary of values which corresponds to the attributes of a model in models.py. 
+It sets the corresponding values. And a little print if it's not possible
+
+
+```py
+def convert_ids_to_list_of_names(ids, server_class) -> list | None:
+```
+conversion of [1,2,3] to ["test1","test2","test3"]
+Since I used a genericID as primary key.
+
+
+```
+identifier, usage                   status code
+MESSAGE - display in e.g. popup -   200
+DATA    - use the data somehow  -   200
+NOTHING - ignorable messages    -   200
+ERROR   - error                 -   400
+WARNING - warning               -   200
+```
+for server_message_response, mapping into the correct representation
+
+
+```
+def get_json_from_instance(instance):
+  ...
+```
+given a model, it returns a json with all variables inserted.
+
+
+```
+def basic_request_check(request, keys=None, ignore_missing_values=False):
+  ...
+```
+first check is if the request.method is a Post request.
+
+Then it checks for keys to be extracted.
+depending on ignore_missing_values it just warns the admin with a print or returns an error message.
+
+it returns all extracted values as a dictionary
+
+
+
+
 
 
 
