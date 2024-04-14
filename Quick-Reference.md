@@ -8,8 +8,7 @@ public string url= //given the server or ngrok or localhost url as string
 #TODO mapbox?
 ```
 
-
-
+## REST
 **DefaultCallback**
 ```cs
 public void DefaultCallback(ServerMessage serverMessage)
@@ -74,6 +73,7 @@ public async void DataFromServer()
   await ServerCaller.Instance.GenericRequest("URL", DefaultCallback);
 }
 ```
+## Websocket
 
 # Python
 ```
@@ -91,6 +91,42 @@ subdomain_serveo = #COPY THE STATIC USED IN THE SERVEO COMMAND
 network_print = # True/False if one wants to analyse a little bit of the traffic!
 use_ngrok = #True/False If automatic tunnel should be on or off
 ```
+
+## REST
+All important rest files are under `django_part/Wash template/rest_scripts`
+All url to method mappings are in the file `urls_rest.py`
+The necessary methods are splitted into views_USECASE.py
+The methods are mostly in following structure:
+```py
+#import classes
+def method(request):
+  result_from_check = utilities.basic_request_check(request,[...])# list of keys(strings)
+  if isinstance(result_from_check, HttpResponse):
+    return result_from_check
+  variable_1= result_from_check["key1"]
+  variable_2= result_from_check["key2"]
+  
+  #Database access
+  model_instance = utilities.search_object_by_attribute(Server class.MODEL,variable_1) #variable_1 is some kind of ID!
+  if model_instance is  None:
+    return utilities.server_message_response(message="no model found") 
+  #more access stuff, the is None check is not necessary but better practice in the long run. 
+
+  #model_instance.save()
+  #model_instance.delete()
+  json_ret = utilities.get_json_from_instance(current_game)
+  return utilies.server_message_response(status=200, message= f"{json_ret}", identifier="DATA")
+
+```
+
+***
+
+**Other useful utility functions**
+
+
+
+
+## Websocket
 
 # Port Forwarding
 ## Serveo
