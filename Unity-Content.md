@@ -44,6 +44,45 @@ Examples
   - Tic-Tac-Toe Game
 ```
 
+### Rest ServerCaller
+This class is a singleton which provides the basic features of 
+Sending or Requesting Data from the server like an API.
+Sending in this context means that some data needs to be sended to the server e.g IDs, data, sorting order and the response is directed to a callback function.
+Requesting in this context means just calling an url and getting a response, which is directed to a callback function.
+
+These methods have a similar structure as described in the following:
+```cs
+public async Task ServerCall(string url, Dictionary<string,object>, ServerRequestCallBack callback=null ){
+   //little safety check
+  if (!url.StartsWith(TemplateSettings.url))
+    url = TemplateSettings.url + url;
+  
+  using (var www = UnityWebRequest.Post(url,   JsonConvert.SerializeObject(values), "application/json"))
+  {
+    await www.SendWebRequest();
+    while (!www.isDone)
+      await Task.Yield();
+    //little safety check
+    if (www.downloadHandler.text.IsNullOrEmpty())
+      throw new Exception("Server did not respond. Is the server up? or does it receive the request?");
+    Debug.Log(www.downloadHandler.text); //the response from the server, if it's successfull
+   //invoking the callback function, so further logic can be done
+callback?.Invoke(JsonConvert.DeserializeObject<ServerMessage>(www.downloadHandler.text));
+            }
+}
+```
+Depending on async/IEnumerator or Dictionary/WWWForm 
+the code wary a little bit.
+
+Implementing logic.
+use as few servercalls as possible!
+some functions can be one time only e.g create lobby, join lobby, start game.
+For each of these use cases you have one servercall with the respective data and url. if needed with a special callback e.g
+switching scene or generating UI etc.
+
+If you want to have some kind of real time sync, there is no way around a while loop (WITH DELAY) or a timer. 
+For example a chat. One can use a timer which Invokes an event every second to get the current chat and then displays it. 
+It for sure has some kind of delay and won't be as "snappy" or smooth. 
 
 ## Template Settings
 Under `wssgtemplate/wssg_unity/Assets/Scripts/Templates strings.cs `
