@@ -89,9 +89,29 @@ public void ExampleCallback(ServerMessage serverMessage)
 ```
 
 I suggest using Newtonsoft.JsonConvert, which is already installed via the Plugins folder.
+see following [discussion](https://forum.unity.com/threads/jsonutilities-tojson-with-list-string-not-working-as-expected.722783/).
+In short JsonUtility cannot serialize List<T> which is used for example in a leaderboard.
+so JsonUtility.FromJson<List<T>>(data) would mostly result in {} instead of the [{"key":value"},{"key":value"},{"key":value"}...]
 
 
 ## Websocket
+
+Mostly inherit from the ˋCommunicationWS.cs -> CommunicationWS ˋ class
+So following functions are provided:
+ - Generating ServerMessages
+ - SendMessage shortcuts
+ - Connecting to the Websocket without url building (provided)
+ - basic implementation of the event subscription methods.
+Sending Message is mostly the same, see above.
+instead of the ServerCaller.instance use the provided method SendMessageAsync(GenerateServerMessage(...))
+
+ATTENTION:
+One does not need to use any kind of Timer which periodically asks for the newest data, since it can simply be replaced by sending a broadcast. 
+but any kind of UI update needs to be delayed till the next Update method -> cache the data!
+Instead of the Callbacks 
+
+
+
 
 # Python
 ```
