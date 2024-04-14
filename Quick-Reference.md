@@ -108,7 +108,9 @@ instead of the ServerCaller.instance use the provided method SendMessageAsync(Ge
 ATTENTION:
 One does not need to use any kind of Timer which periodically asks for the newest data, since it can simply be replaced by sending a broadcast. 
 but any kind of UI update needs to be delayed till the next Update method -> cache the data!
-Instead of the Callbacks 
+The REST logic with the callbacks is more of a workaround in the public ovverride void WSOnOnMessage(...) method.
+since every message passes through the OnMessageEvent. One theoretically need to divide them again.
+
 
 
 
