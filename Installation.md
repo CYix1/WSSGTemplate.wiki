@@ -64,16 +64,16 @@ At this point you can start the server by running
 # [Port Forwarding](https://en.wikipedia.org/wiki/Port_forwarding)
 The easiest version I could find to enable some static domain.
 Other deployments or similar would be the
-[beta version of ASGI for pythonanywhere](https://help.pythonanywhere.com/pages/AsgiDjango/)
-[Render.com](https://render.com/)
+- [beta version of ASGI for pythonanywhere](https://help.pythonanywhere.com/pages/AsgiDjango/)
+- [Render.com](https://render.com/)
 ## [serveo](http://serveo.net/)
 no real installation needed
 only run following command ˋssh -R SUBDOMAIN:80:127.0.0.1:8000 serveo.netˋ and eventually follow the instructions shown.
 ## [Ngrok](https://ngrok.com/)
-go to the website
-make an account
-go to the left sidebar-> Domains
-create an Domain
+1. go to the website
+2. make an account
+3. go to the left sidebar-> Domains
+4. create an Domain
 
 ### **use ngrok.exe**
 1. download ngork.exe from the download tab. (Setup and Installation on the left sidebar)
