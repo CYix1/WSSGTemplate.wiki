@@ -1,6 +1,36 @@
 # Unity
+## File Structure
+```cs
+Assets
+ - Mapbox    //stuff from the mapbox SDK
+ - Plugins   //newtonsoft and websocketsharp are "installed"
+ - Prefabs   //some prefabs like UI, servercaller etc.
+ - Resources //special folder [see](https://docs.unity3d.com/Manual/SpecialFolders.html)
+ - Scenes    //Scenes 
+ - Scripts   //Scripts 
+```
+
+**Scenes**
+```cs
+Examples
+ - Rest
+   // use Combined.unity
+    
+ - WS
+   - ChatWS        // Example Implementation for a chat with Websockets       
+   - LeaderboardWS // Example Implementation for a leaderboard with Websockets
+   - TTTWS         // Example Implementation for a Tic-Tac-Toe game with Websockets
+ - TemplateScene.unity 
+```
+
+**Scripts**
+```cs
+```
+
+
 ## Template Settings
 Under `wssgtemplate/wssg_unity/Assets/Scripts/Templates strings.cs `
+
 
 ```cs
 public bool debug= //use localhost or use the static domain 
