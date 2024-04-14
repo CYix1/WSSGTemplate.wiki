@@ -140,7 +140,7 @@ conversion of [1,2,3] to ["test1","test2","test3"]
 Since I used a genericID as primary key.
 
 
-```
+```py
 identifier, usage                   status code
 MESSAGE - display in e.g. popup -   200
 DATA    - use the data somehow  -   200
@@ -151,14 +151,14 @@ WARNING - warning               -   200
 for server_message_response, mapping into the correct representation
 
 
-```
+```py
 def get_json_from_instance(instance):
   ...
 ```
 given a model, it returns a json with all variables inserted.
 
 
-```
+```py
 def basic_request_check(request, keys=None, ignore_missing_values=False):
   ...
 ```
@@ -169,14 +169,38 @@ depending on ignore_missing_values it just warns the admin with a print or retur
 
 it returns all extracted values as a dictionary
 
+```py
+def search_object_by_attribute(server_class, **kwargs):
+  ...
+```
+basically a big try catch for the Model.objects.get(**kwargs) method. 
 
-
+```py
+def convert_specific_fields:
+  ...
+```
+convert fields from python to C# syntax
+e.g True to true or False to false or None to null
 
 
 
 
 
 ## Websocket
+
+most methods which use the database can be converted with the decorater ˋ@database_sync_to_asyncˋ 
+see ˋdef asearch_object_by_attribute(server_class,**kwargs):ˋ
+
+Mostly inherit from the ˋconsumers_basic_layer.py -> BasicWSServerLayer ˋ class
+So following functions are provided:
+ - adding to the channels from django
+ - broadcasting and send functions
+ - custom message to method mapping
+
+for a broadcast (Sending a specific message to all connected clients) use:
+ˋawait self.send_broadcast_message(message=...,                                       identifier="DATA", extra_message="X_data")ˋ
+if one only wants to send a response e.g message to the current connected client use:
+ˋawait self.send_messsage_to_client(message=..., identifier=..., status=...)ˋ
 
 # Port Forwarding
 ## Serveo
