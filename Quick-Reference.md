@@ -251,7 +251,7 @@ Then follow the instructions.
 
 ## ngork (slower than localhost and serveo!)
 First under ngrok.com create an account and go to the Domains tab on the left side and create the domain.
-And copy the auth token into the `django_part/django_part/settings.py` file see [Template Settings (Python)](#1template-settings-python) 
+And copy the auth token into the `django_part/django_part/settings.py` file see [Template Settings (Python)](#template-settings-python) 
 
  
 If using the .exe `ngrok http --domain=SUBDOMAIN_NGROK 8000`
