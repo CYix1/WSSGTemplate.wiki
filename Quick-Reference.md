@@ -73,6 +73,24 @@ public async void DataFromServer()
   await ServerCaller.Instance.GenericRequest("URL", DefaultCallback);
 }
 ```
+
+using the callbacks One can more easily Deserialize the response.
+
+```cs
+public void ExampleCallback(ServerMessage serverMessage)
+{
+  if(serverMessage.IsError())
+  {
+    Debug.Log("Error");
+    return;
+  }
+  var serverData= JsonConvert.DeserializeObject<T>(serverMessage.message);
+  #DO STUFF
+```
+
+I suggest using Newtonsoft.JsonConvert, which is already installed via the Plugins folder.
+
+
 ## Websocket
 
 # Python
