@@ -1,4 +1,13 @@
 # Unity
+## Template Settings
+Under     ˋwssgtemplate/wssg_unity/Assets/Scripts/Templates strings.cs ˋ
+public bool debug= //use localhost or use the static domain 
+public string url= //given the server or ngrok or localhost url as string
+#TODO mapbox?
+
+
+
+
 **DefaultCallback**
 ```cs
 public void DefaultCallback(ServerMessage serverMessage)
@@ -51,6 +60,8 @@ public IEnumerator void DataToServer()
 }
 ```
 
+What kind of combination (Dictionary, async, IEnumerator or WWWForm) you use is completely free!
+
 ***
 
 **Request Data to Server**
@@ -68,10 +79,27 @@ python .\manage.py runserver      #run server
 python .\manage.py makemigrations #changes use this first 
 python .\manage.py migrate        #then use this command
 ```
+#Template Settings (Python)
+#subdomain and tokens are STRINGS
+subdomain_ngrok = #COPY THE STATIC URL FROM NGROK
+token_ngrok = #COPY AUTHTOKEN FROM NGROK 
+subdomain_serveo = #COPY THE STATIC USED IN THE SERVEO COMMAND
+network_print = # True/False if one wants to analyse a little bit of the traffic!
+use_ngrok = #True/False If automatic tunnel should be on or off
 
 # Port Forwarding
 ## Serveo
 `ssh -R SUBDOMAIN_SERVEO:80:127.0.0.1:8000 serveo.net`
+If the prompt after this command is not something like
+`Forwarding HTTP traffic from https:// SUBDOMAIN_SERVEO.serveo.net`
+Then follow the instructions.
+
 ## ngork (slower than localhost and serveo!)
-if using the .exe `ngrok http --domain=SUBDOMAIN_NGROK 8000`
-otherwise the uncommented code in django_part/django_part_asgi.py  should work mostly 
+First under ngrok.com create an account and go to the Domains tab on the left side and create the domain.
+And copy the auth token into the `django_part/django_part/settings.py` file see 
+
+ 
+If using the .exe `ngrok http --domain=SUBDOMAIN_NGROK 8000`
+otherwise the uncommented code in django_part/django_part_asgi.py  should work mostly.
+If using only REST/Http Request, the provided code works with a static domain. 
+, proto="tcp"
