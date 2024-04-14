@@ -108,5 +108,12 @@ If using the .exe `ngrok http --domain=SUBDOMAIN_NGROK 8000`
 otherwise the uncommented code in `django_part/django_part_asgi.py`  should work mostly.
 If using only REST/Http Request, the provided code works with a static domain.
 If using Websockets, ngrok free plan cannot provide an static TCP url. So the URL for this use case is only temporary. 
-I would suggest having a prompt at the beginning to insert the TemplateSettings url.   
-, proto="tcp"
+I would suggest having a prompt at the beginning to insert the TemplateSettings url.   e.g 1.tcp.eu.ngrok.io:12345 (see docs)[https://ngrok.com/docs/network-edge/domains-and-tcp-addresses/]
+If u still wanna use ngrok with WS/TCP then change the following things:
+use ngrok.exe: 
+`ngrok tcp --domain=SUBDOMAIN_NGROK 8000`
+Use provided code:
+`django_part/django_part/asgi.py`
+Change the line in the setup function
+`listener = await ngrok.forward(addr=listen, domain=subdomain, authtoken=token, proto="tcp")` the change is proto="tcp"! 
+           
