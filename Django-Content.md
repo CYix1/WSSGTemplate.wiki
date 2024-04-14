@@ -1,6 +1,7 @@
 # Python
 ## Filestructure
-ˋˋˋpy
+
+```
 django_part
 - WSSGTemplate  #your main code
   - migrations  #migrations by django 
@@ -29,19 +30,20 @@ django_part
   -  settings.py #django and custom settings
 - ServerClasses #enum 
 - db.sqlite3    #database 
-ˋˋˋ
+```
+
 All not mentioned files do not need to be edited and can be ignored (I think? #TODO )
 
 ## Routing
 The requests goes the following way:
-- url (e.g localhost or the static domain)
-- It then goes through the different middlewares in ˋdjango_part/django_part/settings.pyˋ -> MIDDLEWARE
-- ˋdjango_part/django_part/asgi.pyˋ -> application
+1. url (e.g localhost or the static domain)
+2. It then goes through the different middlewares in ˋdjango_part/django_part/settings.py` -> MIDDLEWARE
+3. `django_part/django_part/asgi.py` -> application
  which means that depending on the protocol (http, https, ws)
- it goes to either ˋdjango_part/django_part/urls.pyˋ or ˋdjango_part/WSSGTemplate/websocket_scripts/rounting.pyˋ
-- depending on the urls/routing patterns it maps the respective url to the methods.
-- Methods 
-- Response
+ it goes to either `django_part/django_part/urls.py` or `django_part/WSSGTemplate/websocket_scripts/routing.py`
+4. depending on the urls/routing patterns it maps the respective url to the methods.
+5. Methods 
+6. Response
 
 
 ```
@@ -49,10 +51,12 @@ python .\manage.py runserver      #run server
 python .\manage.py makemigrations #changes use this first 
 python .\manage.py migrate        #then use this command
 ```
+
 #Template Settings (Python)
 Under `django_part/django_part/settings.py`
-#subdomain and tokens are STRINGS
+
 ```py
+#subdomain and tokens are STRINGS
 subdomain_ngrok = #COPY THE STATIC URL FROM NGROK
 token_ngrok = #COPY AUTHTOKEN FROM NGROK 
 subdomain_serveo = #COPY THE STATIC USED IN THE SERVEO COMMAND
@@ -156,16 +160,16 @@ e.g True to true or False to false or None to null
 
 ## Websocket
 
-most methods which use the database can be converted with the decorater ˋ@database_sync_to_asyncˋ 
-see ˋdef asearch_object_by_attribute(server_class,**kwargs):ˋ
+most methods which use the database can be converted with the decorater `@database_sync_to_async` 
+see `def asearch_object_by_attribute(server_class,**kwargs):`
 
-Mostly inherit from the ˋconsumers_basic_layer.py -> BasicWSServerLayer ˋ class
+Mostly inherit from the `consumers_basic_layer.py -> BasicWSServerLayer` class
 So following functions are provided:
  - adding to the channels from django
  - broadcasting and send functions
  - custom message to method mapping
 
 for a broadcast (Sending a specific message to all connected clients) use:
-ˋawait self.send_broadcast_message(message=...,                                       identifier="DATA", extra_message="X_data")ˋ
+`await self.send_broadcast_message(message=..., identifier="DATA", extra_message="X_data")`
 if one only wants to send a response e.g message to the current connected client use:
-ˋawait self.send_messsage_to_client(message=..., identifier=..., status=...)ˋ
+`await self.send_messsage_to_client(message=..., identifier=..., status=...)`
