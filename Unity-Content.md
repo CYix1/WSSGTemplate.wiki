@@ -74,7 +74,8 @@ callback?.Invoke(JsonConvert.DeserializeObject<ServerMessage>(www.downloadHandle
 Depending on async/IEnumerator or Dictionary/WWWForm 
 the code wary a little bit.
 
-Implementing logic.
+**Implementing logic**
+
 use as few servercalls as possible!
 some functions can be one time only e.g create lobby, join lobby, start game.
 For each of these use cases you have one servercall with the respective data and url. if needed with a special callback e.g
@@ -82,7 +83,8 @@ switching scene or generating UI etc.
 
 If you want to have some kind of real time sync, there is no way around a while loop (WITH DELAY) or a timer. 
 For example a chat. One can use a timer which Invokes an event every second to get the current chat and then displays it. 
-It for sure has some kind of delay and won't be as "snappy" or smooth. One could use strategies like [short/long polling](https://www.geeksforgeeks.org/what-is-long-polling-and-short-polling/).
+It for sure has some kind of delay and won't be as "snappy" or smooth. One could use strategies like [short/long polling](https://www.geeksforgeeks.org/what-is-long-polling-and-short-polling/). In General the template uses short polling out of simplicity.
+
 
 
 ## Template Settings
