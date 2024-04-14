@@ -121,7 +121,7 @@ python .\manage.py runserver      #run server
 python .\manage.py makemigrations #changes use this first 
 python .\manage.py migrate        #then use this command
 ```
-#Template Settings (Python)
+# Template Settings (Python)
 Under `django_part/django_part/settings.py`
 #subdomain and tokens are STRINGS
 ```py
@@ -228,19 +228,19 @@ e.g True to true or False to false or None to null
 
 ## Websocket
 
-most methods which use the database can be converted with the decorater ˋ@database_sync_to_asyncˋ 
-see ˋdef asearch_object_by_attribute(server_class,**kwargs):ˋ
+most methods which use the database can be converted with the decorater `@database_sync_to_async`
+see `def asearch_object_by_attribute(server_class,**kwargs):`
 
-Mostly inherit from the ˋconsumers_basic_layer.py -> BasicWSServerLayer ˋ class
+Mostly inherit from the `consumers_basic_layer.py -> BasicWSServerLayer` class
 So following functions are provided:
  - adding to the channels from django
  - broadcasting and send functions
  - custom message to method mapping
 
 for a broadcast (Sending a specific message to all connected clients) use:
-ˋawait self.send_broadcast_message(message=...,                                       identifier="DATA", extra_message="X_data")ˋ
+`await self.send_broadcast_message(message=..., identifier="DATA", extra_message="X_data")`
 if one only wants to send a response e.g message to the current connected client use:
-ˋawait self.send_messsage_to_client(message=..., identifier=..., status=...)ˋ
+`await self.send_messsage_to_client(message=..., identifier=..., status=...)`
 
 # Port Forwarding
 ## Serveo
