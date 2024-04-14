@@ -29,19 +29,21 @@ If you choose to use an older version a code change is needed and potential depe
 The code change would be in `search_object_by_attribute` method. since match case is a python 3.10 feature. Just swap it if the if elif block from the comments.
 
 the packages for these templates are the following (requirements.txt):
-ˋˋˋ
-ngrok~=1.2.0 &nbsp;
-channels~=4.0.0 &nbsp;
-Django~=5.0.3 &nbsp;
-asgiref~=3.8.0 &nbsp;
-websockets~=12.0 &nbsp;
+
+```py
+ngrok~=1.2.0 ;
+channels~=4.0.0 ;
+Django~=5.0.3 ;
+asgiref~=3.8.0 ;
+websockets~=12.0 ;
 daphne~=4.1.0
-ˋˋˋ
+```
 
 in pycharm there will be a prompt to create an virtual environment. click yes.
 the prompt with sql database you can decline!
 following commands could be usefull:
-ˋˋˋpy
+
+```py
 pip freeze #shows all installed packages
 pip install package_name 
 #start virtual environment 
@@ -49,13 +51,14 @@ pip install package_name
 venv\Scripts\activate.bat
 #In PowerShell <- mostly this
 venv\Scripts\Activate.ps1
-ˋˋˋ
+```
+
 The terminal in pycharm mostly opens Powershell (on windows).
 
 
 start the virtual environment in the terminal and check if all packages are installed otherwise try to install them.
 At this point you can start the server by running
-ˋpython .\manage.py runserverˋ
+`python .\manage.py runserver`
 
 
 # [Port Forwarding](https://en.wikipedia.org/wiki/Port_forwarding)
@@ -72,15 +75,15 @@ make an account
 go to the left sidebar-> Domains
 create an Domain
 
-** use ngrok.exe **
-download ngork.exe from the download tab. (Setup and Installation on the left sidebar)
-and follow the instructions.
-the command needs to use the port 8000 not 80!
+### **use ngrok.exe**
+1. download ngork.exe from the download tab. (Setup and Installation on the left sidebar)
+2. and follow the instructions.
+3. the command needs to use the port 8000 not 80!
 
-** use provided code**
-go to settings.py
-add the respective sensitive data (see left sidebar, setup& installation and Your Authtoken) to the beginning of settings.py
-just run the server and after so me seconds there should be 2 links in the terminal one is the localhost and the other should be the url provided by ngrok (best case static domain!)
+### **use provided code**
+1. go to settings.py
+2. add the respective sensitive data (see left sidebar, setup& installation and Your Authtoken) to the beginning of settings.py
+3. just run the server and after so me seconds there should be 2 links in the terminal one is the localhost and the other should be the url provided by ngrok (best case static domain!)
 
 # Disclaimer
 During development Serveo was down quite often, which is also the reason for providing a short guide for ngrok.
