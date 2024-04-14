@@ -25,6 +25,23 @@ Examples
 
 **Scripts**
 ```cs
+- REST //relevant scripts which use REST
+  //not all files but these systems are available
+  - Authentication
+  - Friendship
+  - GetSet
+  - Leaderboard
+  - TTTGame
+- ServerClasses 
+  - ServerCaller.cs //Singleton for all REST based calls
+  - ServerClass     //these classes corresponds to the models.py class
+- Tools // some tools which can be used 
+- WS //relevant scripts which use Websockets
+  - CommunicationWS //Parent class which provide some functionality
+  //not all files but these systems are available
+  - Chat
+  - Leaderboard
+  - Tic-Tac-Toe Game
 ```
 
 
