@@ -121,7 +121,7 @@ python .\manage.py runserver      #run server
 python .\manage.py makemigrations #changes use this first 
 python .\manage.py migrate        #then use this command
 ```
-# Template Settings (Python)
+## Template Settings (Python)
 Under `django_part/django_part/settings.py`
 #subdomain and tokens are STRINGS
 ```py
