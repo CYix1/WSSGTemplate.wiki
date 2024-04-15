@@ -10,7 +10,7 @@ Assets
  - Scripts   //Scripts 
 ```
 
-**Scenes**
+**Scenes Folder**
 ```cs
 Examples
  - Rest
@@ -23,7 +23,7 @@ Examples
  - TemplateScene.unity 
 ```
 
-**Scripts**
+**Scripts Folder**
 ```cs
 - REST //relevant scripts which use REST
   //not all files but these systems are available
