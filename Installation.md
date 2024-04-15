@@ -1,6 +1,6 @@
 Clone the repo or get the files via zip.
 # [Unity](https://unity.com/de)
-download unity https://unity.com/de/download and install unityhub install a version e.g LTS
+Download unity https://unity.com/de/download and install unityhub install a version e.g LTS
 The Template was written in the version [2023.1.1f1](https://unity.com/releases/editor/whats-new/2023.1.1) but any newer version should be fine!
 
 This template addionally uses the packages 
@@ -8,27 +8,27 @@ This template addionally uses the packages
 - [websocket c#](https://github.com/sta/websocket-sharp)
 
 - [Newtonsoft Json](https://www.newtonsoft.com/json)
-which are already in the Plugins Folder (so it is installed alread
+which are already in the Plugins Folder (so it is installed already)
 
+
+Choose one of the following ways to install the template
 ### **use repo**
-download repo and open the project in wssgtemplate/wssg_unity
-the resolution of the template is a portrait one e.g 9:16
-and check which url is used under TemplateSettings.cs
-either the static domains by serveo/ngrok or localhost
-
+1. Download repo and open the project in wssgtemplate/wssg_unity
 
 ### **new project**
-create a new project
-double click on the provided .unitypackage file
-It should install all files.
+1. Create a new project
+2. It is not necessary to connect it to the unity cloud
+3. Double click on the provided .unitypackage file. It should install all files.
+
+In general check the following things:
+1. The resolution of the game scene should be a portrait one e.g 9:16
+2. Which url is used under TemplateSettings.cs (static domains by serveo/ngrok or localhost)
+
 
 
 # [Python](https://www.python.org/downloads/)
 Download a python version > 3.10 
-If you choose to use an older version a code change is needed and potential dependency problems can occur.
-The code change would be in `search_object_by_attribute` method. since match case is a python 3.10 feature. Just swap it if the if elif block from the comments.
-
-the packages for these templates are the following (requirements.txt):
+The packages for these templates are the following (requirements.txt):
 
 ```py
 ngrok~=1.2.0 ;
@@ -36,12 +36,12 @@ channels~=4.0.0 ;
 Django~=5.0.3 ;
 asgiref~=3.8.0 ;
 websockets~=12.0 ;
-daphne~=4.1.0
+daphne~=4.1.0 ;
 ```
 
-in pycharm there will be a prompt to create an virtual environment. click yes.
-the prompt with sql database you can decline!
-following commands could be usefull:
+In pycharm there will be a prompt to create an virtual environment. Click yes.
+The prompt with sql database can be declined!
+Following commands could be usefull:
 
 ```py
 pip freeze #shows all installed packages
