@@ -38,12 +38,12 @@ public async void DataToServer()
 ```cs
 public async void DataToServer()
 {
-  //change form, URL (e.g "rest/signin")
-  var form = new WWWForm();
-  form.AddField("id", 42);
-  form.AddField("username", "Max Mustermann");
-  form.AddField("course", "SGP");
-  await ServerCaller.Instance.GenericSendAsync("URL", form , DefaultCallback);
+  //change dataToSend, URL (e.g "rest/signin")
+  var dataToSend= new WWWForm();
+  dataToSend.AddField("id", 42);
+  dataToSend.AddField("username", "Max Mustermann");
+  dataToSend.AddField("course", "SGP");
+  await ServerCaller.Instance.GenericSendAsync("URL", dataToSend, DefaultCallback);
 }
 ```
 
@@ -52,11 +52,11 @@ public async void DataToServer()
 public IEnumerator void DataToServer()
 {
   //change form, URL (e.g "rest/signin")
-  var form = new WWWForm();
-  form.AddField("id", 42);
-  form.AddField("username", "Max Mustermann");
-  form.AddField("course", "SGP");
-  yield return ServerCaller.Instance.GenericSend("URL", form, DefaultCallback);
+  var dataToSend= new WWWForm();
+  dataToSend.AddField("id", 42);
+  dataToSend.AddField("username", "Max Mustermann");
+  dataToSend.AddField("course", "SGP");
+  yield return ServerCaller.Instance.GenericSend("URL", dataToSend, DefaultCallback);
 }
 ```
 
