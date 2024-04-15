@@ -5,7 +5,6 @@ Under `wssgtemplate/wssg_unity/Assets/Scripts/Templates strings.cs `
 ```cs
 public bool debug= //use localhost or use the static domain 
 public string url= //given the server or ngrok or localhost url as string
-#TODO mapbox?
 ```
 
 ## REST
