@@ -13,3 +13,9 @@ If you want the most important code snippets [Quick Reference](<Quick Reference>
 Just as a quick example for the Godot game engine [link](<Godot>)
 
 Mapbox is already in the Project but the AR folders are REMOVED
+
+Additional remarks:
+During installation with an older unity version, it may be possible, that the code throws some errors about the lines ` await www.SendWebRequest();`. To resolve it, just delete the await of these lines.
+
+Under File>build settings>player settings>other settings > configuration `Allow downloads over HTTP* to always allowed.
+It should also work with https but I cannot guarantee it!
