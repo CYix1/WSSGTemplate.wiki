@@ -1,5 +1,7 @@
 Welcome to the WSSGTemplate wiki!
 
+During the semester I will also update this wiki, if there are any missing information. Just contact me somehow ^^
+
 This wiki serves as a guide for the WSSGTemplate provided in the Social Gaming Praktikum course at TUM for Informatics Games Engineering students.
 
 For instructions on setup and installation, please refer to the [Installation Guide](Installation).
