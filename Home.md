@@ -16,6 +16,8 @@ Just as a quick example for the Godot game engine [link](<Godot>)
 
 Mapbox is already in the Project but the AR folders are REMOVED
 
+Please contact me or open issue requests if some information is missing or any kind of bug!!
+
 # Additional remarks:
 During installation with an older unity version, it may be possible, that the code throws some errors about the lines ` await www.SendWebRequest();`. To resolve it, just delete the await of these lines.
 
