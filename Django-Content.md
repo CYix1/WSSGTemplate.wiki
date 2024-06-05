@@ -173,3 +173,22 @@ for a broadcast (Sending a specific message to all connected clients) use:
 `await self.send_broadcast_message(message=..., identifier="DATA", extra_message="X_data")`
 if one only wants to send a response e.g message to the current connected client use:
 `await self.send_messsage_to_client(message=..., identifier=..., status=...)`
+
+
+## Use Postgres
+The template is per default in SQLLITE3. To change it to postgres one needs to change multiple things.
+The guide I used: https://medium.com/djangotube/django-sqlite-to-postgresql-database-migration-e3c1f76711e1
+I didn't got the backup with "whole.json" and loading it to work! (just skip it I guess)
+
+1. Download postgres for your PC [download link](https://www.postgresql.org/download/) I tested it with POSTGRESQL 16
+2. install psycopg for python in pip [link to package](https://pypi.org/project/psycopg/). 
+3. `pip install "psycopg[binary,pool]"`
+4. In the template insert all necessary data into the settings.py at the `POSTGRES VALUES` e.g name, user, pw, port
+5. **IMPORTANT** delete all migrations except of `__init__.py` in the `WSSGTemplate/migrations/` folder
+6. run both commands `python manage.py makemigrations`and python manage.py migrate
+7. open the django shell with `python manage.py shell`
+   and insert following two lines: 
+`from django.contrib.contenttypes.models import ContentType`
+`ContentType.objects.all().delete()`
+
+After these steps I got postgres running. Test it simply with a new super user and the admin panel. If it is not connected, you would not even connect
