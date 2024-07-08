@@ -39,3 +39,6 @@ def to_json_string(obj):
 
 ```
 # Unity
+- add the Eventsystem to the canvas.
+- remove the map box UnityTile.cs texture2D(0,0) error
+- add request header into the server caller
