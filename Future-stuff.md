@@ -13,3 +13,24 @@ player = search_object_by_attribute(Player, name='test')
 - having some kind of fool proofness for multiple things
 - no more hardcoding!
 - having a json serializer which manages the nested models
+```py
+class CustomDjangoJSONEncoder(DjangoJSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, Model):
+            # If the object is a Django model, convert it to a dictionary
+            data = {}
+            for field in obj._meta.get_fields():
+                if field.is_relation and field.many_to_one:
+                    # Handle foreign key relation
+                    related_obj = getattr(obj, field.name)
+                    if related_obj is not None:
+                        data[field.name] = self.default(related_obj)
+                elif not field.is_relation:
+                    data[field.name] = getattr(obj, field.name)
+            return data
+        return super().default(obj)
+
+def to_json_string(obj):
+    return json.dumps(obj, cls=CustomDjangoJSONEncoder, indent=4)
+
+```
