@@ -12,6 +12,8 @@ player = search_object_by_attribute(Player, name='test')
 
 - having some kind of fool proofness for multiple things
 - no more hardcoding!
+| e.g utilities.py-> convert_server_class_id_to_name
+- get rid of the genericID and replace it with a UNIQUE NAME
 - having a json serializer which manages the nested models
 ```py
 class CustomDjangoJSONEncoder(DjangoJSONEncoder):
