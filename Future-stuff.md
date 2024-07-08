@@ -9,7 +9,8 @@ def search_object_by_attribute(server_class, **kwargs):
         return None
 usage:
 player = search_object_by_attribute(Player, name='test')
-```
+``` 
+Same thing in `generic_get_by_id` or `generic_get_all` under `views.py`  
 
 - having some kind of fool proofness for multiple things
 - no more hardcoding!
