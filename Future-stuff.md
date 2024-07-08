@@ -1,4 +1,4 @@
-utilities.py => search_object_by_attribute 
+utilities.py => search_object_by_attribute  (Does work!)
 ```py
 def search_object_by_attribute(server_class, **kwargs):
     try:
@@ -10,21 +10,6 @@ usage:
 player = search_object_by_attribute(Player, name='test')
 ```
 
-having some kind of fool proofness e.g no await for async functions for example websocket send_message_methods
-```py
-def ensure_awaited(func):
-    if not asyncio.iscoroutinefunction(func):
-        return func
-
-    @functools.wraps(func)
-    async def wrapper(*args, **kwargs):
-        return await func(*args, **kwargs)
-
-    return wrapper
-@ensure_awaited
-async def example_async_function():
-    await asyncio.sleep(1)
-    return "Done"
-
-
-```
+having some kind of fool proofness for multiple things
+no more hardcoding!
+having a json serializer which manages the nested models
