@@ -43,3 +43,10 @@ def to_json_string(obj):
 - remove the map box UnityTile.cs texture2D(0,0) error
 - add request header into the server caller
 - basic Map box examples
+
+
+some quick stuff to know if working with canvases in unity
+
+in general: 
+be more consistent with names!
+have everything written down. even the system for panel switching etc. 
