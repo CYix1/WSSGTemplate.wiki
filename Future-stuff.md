@@ -51,3 +51,15 @@ some quick stuff to know if working with canvases in unity
 in general: 
 be more consistent with names!
 have everything written down. even the system for panel switching etc. 
+Maybe another structure, more of a feature based folder solution? to prevent cluttering
+if something is given in the template like position which is unique to a player, instantiate it/set x,y in the player
+another instantiation approach for UI, having a more fluid UI? it flickers annoyingly if the refresh is set to every second...
+authentication panel throws error if not first UI component. in case a serveradress UI is being but infront of it.
+making the await and async stuff more failproof e.g wrapper??? or having some kind of error message
+urls etc. idiot proof e.g forgets to set / at the end or using https instead of http (current template only checks for http)
+
+diverse short tutorials with How to do stuff:
+adding a new model
+syncing unity python
+tcp version of ngrok 
+
